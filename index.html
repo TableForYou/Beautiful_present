@@ -21,8 +21,6 @@ h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif; letter-spacing:.5px
 #snow{position:fixed; inset:0; pointer-events:none; z-index:0}
 .float-suit{position:fixed; font-size:28px; opacity:.07; pointer-events:none; z-index:0; animation:floaty 14s linear infinite}
 @keyframes floaty{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-10vh) rotate(360deg)}}
-
-/* login */
 #login{position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:50; text-align:center; padding:20px}
 #login .suits{font-size:34px; letter-spacing:12px; margin-bottom:10px}
 #login .suits span:nth-child(1){color:var(--spade)} #login .suits span:nth-child(2){color:var(--hearts)}
@@ -35,8 +33,6 @@ button{background:linear-gradient(135deg,var(--gold),#b8912b); color:#141414; bo
 button:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(212,175,55,.3)}
 button.ghost{background:#23232e; color:var(--text)}
 .err{color:var(--hearts); min-height:20px; margin-top:8px}
-
-/* layout */
 #app{display:none; position:relative; z-index:1; max-width:860px; margin:0 auto; padding:20px}
 header{text-align:center; padding:10px 0 0}
 #logo{cursor:pointer; user-select:none}
@@ -53,16 +49,10 @@ section.show{display:block; animation:fade .5s ease}
 @keyframes fade{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
 .card{background:linear-gradient(180deg,#181822,#14141c); border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .card h2{color:var(--gold); margin-top:0}
-
-/* timer */
 .timer{font-size:2.1em; font-weight:700; color:#fff; text-align:center; cursor:pointer; text-shadow:0 0 16px rgba(143,127,240,.4)}
 .timer-label{text-align:center; color:var(--dim)}
-
-/* invisible ink */
 .ink{color:var(--card); cursor:pointer; transition:color .6s; user-select:none}
 .ink.revealed{color:var(--diamonds); text-shadow:0 0 10px rgba(255,201,77,.4)}
-
-/* hunt */
 .progress-wrap{background:#1c1c26; border-radius:99px; height:14px; overflow:hidden; border:1px solid var(--line)}
 #progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--spade),var(--gold)); transition:width .5s}
 #hints{list-style:none; padding:0; margin:14px 0}
@@ -70,15 +60,11 @@ section.show{display:block; animation:fade .5s ease}
 #hints li.done{border-left-color:var(--clubs); color:var(--text)}
 #hints li.done::after{content:' ✅'}
 #secret-word{width:100%; max-width:320px}
-
-/* messages */
 .warning{color:var(--diamonds); font-style:italic; font-size:.9em}
 .bubble{background:#20202c; border-left:3px solid var(--gold); padding:14px; border-radius:10px; white-space:pre-wrap; line-height:1.5}
 .empty{color:var(--dim); font-style:italic}
 #hidden-club{color:#1d1d27; cursor:pointer; font-size:20px}
 #footer-diamond{color:#20202a; cursor:pointer}
-
-/* reward modal */
 #reward{position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:60; padding:20px}
 #reward .box{background:var(--card); border:1px solid var(--gold); border-radius:16px; padding:26px; max-width:420px; text-align:center; animation:pop .4s ease}
 @keyframes pop{from{transform:scale(.7); opacity:0}to{transform:scale(1); opacity:1}}
@@ -95,7 +81,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
 <span class="float-suit" style="left:74%; animation-delay:9s;   color:var(--clubs)">♣</span>
 <span class="float-suit" style="left:90%; animation-delay:1.5s; color:var(--gold)">♛</span>
 
-<!-- LOGIN -->
 <div id="login">
   <div class="suits"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></div>
   <h1>Секретный подарок</h1>
@@ -105,7 +90,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   <p class="err" id="err"></p>
 </div>
 
-<!-- APP -->
 <div id="app">
   <header>
     <div id="logo">
@@ -122,7 +106,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
     <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
   </nav>
 
-  <!-- HOME -->
   <section id="home" class="show">
     <div class="card">
       <h2>👋 Привет!</h2>
@@ -137,7 +120,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
     </div>
   </section>
 
-  <!-- HUNT -->
   <section id="hunt">
     <div class="card">
       <h2>🃏 Охота за пасхалками</h2>
@@ -157,7 +139,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
     </div>
   </section>
 
-  <!-- MESSAGES -->
   <section id="messages">
     <div class="card">
       <h2>💌 Сообщения от разработчика</h2>
@@ -171,7 +152,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
     </div>
   </section>
 
-  <!-- ADMIN -->
   <section id="admin">
     <div class="card">
       <h2>⚙️ Панель разработчика</h2>
@@ -183,9 +163,7 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
         <b>📋 Как отправить:</b><br>
         1. Напиши текст → «Сохранить и скопировать»<br>
         2. Открой index.html на GitHub (✏️)<br>
-        3. Ctrl+F → найди <code>const DEV_MESSAGE =</code>"Привет, сегодня 25 декабря и я делаю этот сайт для тебя.
-Не спрашивай кто это ок ;)"
-Я узнал о твоих интересах от одноклассника, чтобы подарить тебе подарок!<br>
+        3. Ctrl+F → найди <code>DEV_MESSAGE</code><br>
         4. Вставь текст между кавычками → Commit<br>
         5. Через 1–2 мин она увидит 💌
       </div>
@@ -199,7 +177,6 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   </footer>
 </div>
 
-<!-- REWARD -->
 <div id="reward">
   <div class="box">
     <h3 id="reward-title">Пасхалка найдена!</h3>
@@ -212,7 +189,7 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
 // ===== НАСТРОЙКИ =====
 const SECRET_CODE="BestFriend";
 const ADMIN_CODE="Tolik1234";
-const DEV_MESSAGE=""; // <-- сюда вставляй сообщение из админки
+const DEV_MESSAGE="Привет, сегодня 25 декабря и я делаю этот сайт для тебя. Не спрашивай кто это ок ;)";
 // =====================
 
 const REWARDS={
@@ -227,7 +204,7 @@ const REWARDS={
 };
 const TOTAL=8;
 let found=JSON.parse(localStorage.getItem('eggs_found')||'[]');
-let wired=false, spadeClicks=0, logoClicks=0, timerClicks=0, timerLast=0;
+let wired=false, spadeClicks=0, logoClicks=0, timerLast=0;
 
 function checkPass(){
   const v=document.getElementById('pass').value;
@@ -269,7 +246,7 @@ function foundEgg(id){
   document.getElementById('reward-body').innerHTML = r.img? '<img src="'+r.img+'" alt="мем">' : '<p>'+esc(r.text)+'</p>';
   if(found.length===TOTAL){
     document.getElementById('reward-title').textContent='🏆 ВСЕ 8 ПАСХАЛОК НАЙДЕНЫ!';
-    document.getElementById('reward-body').innerHTML += '<p>Ты прошёл всю Землю Королей. С Новым Годом! 🎄</p>';
+    document.getElementById('reward-body').innerHTML += '<p>Ты прошла всю Землю Королей. С Новым Годом! 🎄</p>';
     confetti();
   }
   document.getElementById('reward').style.display='flex';
@@ -281,7 +258,7 @@ function wireEggs(){
   document.getElementById('suit-spade').onclick=()=>{ if(++spadeClicks>=3) foundEgg(1); };
   document.getElementById('footer-diamond').onclick=()=>foundEgg(2);
   const ink=document.getElementById('ink');
-  ink.onclick=()=>{ ink.classList.add('revealed'); ink.textContent='Ты нашёл невидимые чернила! Секрет: ты внимательнее, чем кажется 👑'; foundEgg(3); };
+  ink.onclick=()=>{ ink.classList.add('revealed'); ink.textContent='Ты нашла невидимые чернила! Секрет: ты внимательнее, чем кажется 👑'; foundEgg(3); };
   document.getElementById('secret-word').oninput=e=>{ if(e.target.value.trim().toLowerCase()==='феликс') foundEgg(4); };
   document.getElementById('countdown').onclick=()=>{ const n=Date.now(); if(n-timerLast<500){ foundEgg(5);} timerLast=n; };
   document.getElementById('hidden-club').onclick=()=>foundEgg(6);
