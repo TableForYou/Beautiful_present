@@ -265,6 +265,16 @@
         document.getElementById('pass-input').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') checkPass();
         });
+        // Чтобы мемы открывались по тапу на телефоне
+document.querySelectorAll('.hidden-meme').forEach(function(m){
+    m.addEventListener('click', function(){
+        m.style.opacity = '1';
+        m.style.transform = 'scale(1.2)';
+        m.style.filter = 'grayscale(0%)';
+        m.style.boxShadow = '0 0 20px #bb86fc';
+        m.style.zIndex = '10';
+    });
+});
     </script>
 </body>
 </html>
