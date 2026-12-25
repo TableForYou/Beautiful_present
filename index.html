@@ -1,422 +1,335 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔒 Secret Access</title>
-    <style>
-        :root {
-            --bg-color: #0f0f0f;
-            --text-color: #e0e0e0;
-            --accent-color: #bb86fc;
-            --card-bg: #1e1e1e;
-            --warn-color: #ffb86c;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♠ Секретный подарок</title>
+<style>
+:root{
+  --bg:#0b0b10; --card:#15151d; --line:#2a2a36;
+  --gold:#d4af37; --text:#e8e6e3; --dim:#8a8794;
+  --spade:#8f7ff0; --hearts:#ff5d73; --diamonds:#ffc94d; --clubs:#4dd08c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -10%, #1a1a26 0%, var(--bg) 60%);
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif; letter-spacing:.5px}
+#snow{position:fixed; inset:0; pointer-events:none; z-index:0}
+.float-suit{position:fixed; font-size:28px; opacity:.07; pointer-events:none; z-index:0; animation:floaty 14s linear infinite}
+@keyframes floaty{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-10vh) rotate(360deg)}}
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Courier New', Courier, monospace;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-        }
+/* login */
+#login{position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:50; text-align:center; padding:20px}
+#login .suits{font-size:34px; letter-spacing:12px; margin-bottom:10px}
+#login .suits span:nth-child(1){color:var(--spade)} #login .suits span:nth-child(2){color:var(--hearts)}
+#login .suits span:nth-child(3){color:var(--diamonds)} #login .suits span:nth-child(4){color:var(--clubs)}
+#login h1{color:var(--gold); text-shadow:0 0 24px rgba(212,175,55,.4); margin:.2em 0}
+input,textarea{background:#1c1c26; border:1px solid var(--line); color:#fff; padding:14px; font-size:16px; border-radius:10px; outline:none; font-family:inherit}
+input:focus,textarea:focus{border-color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.25)}
+#pass{width:220px; text-align:center; margin:14px 0}
+button{background:linear-gradient(135deg,var(--gold),#b8912b); color:#141414; border:none; padding:13px 26px; font-size:16px; font-weight:700; border-radius:10px; cursor:pointer; transition:.25s; margin:4px}
+button:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(212,175,55,.3)}
+button.ghost{background:#23232e; color:var(--text)}
+.err{color:var(--hearts); min-height:20px; margin-top:8px}
 
-        /* Экран входа */
-        #login-screen {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: #000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
+/* layout */
+#app{display:none; position:relative; z-index:1; max-width:860px; margin:0 auto; padding:20px}
+header{text-align:center; padding:10px 0 0}
+#logo{cursor:pointer; user-select:none}
+#logo .suits{font-size:26px; letter-spacing:10px}
+#logo h1{color:var(--gold); margin:.1em 0; text-shadow:0 0 20px rgba(212,175,55,.35)}
+#suit-spade{color:var(--spade); cursor:pointer}
+#snowflake{cursor:pointer; color:#bfe3ff}
+.sub{color:var(--dim); font-size:.95em}
+nav{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:18px 0}
+nav button{background:#1c1c26; color:var(--text); font-weight:600}
+nav button.active{background:linear-gradient(135deg,var(--gold),#b8912b); color:#141414}
+section{display:none}
+section.show{display:block; animation:fade .5s ease}
+@keyframes fade{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.card{background:linear-gradient(180deg,#181822,#14141c); border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card h2{color:var(--gold); margin-top:0}
 
-        input, textarea {
-            background: #222;
-            border: 1px solid #444;
-            color: #fff;
-            padding: 15px;
-            font-size: 16px;
-            border-radius: 5px;
-            outline: none;
-            font-family: inherit;
-        }
+/* timer */
+.timer{font-size:2.1em; font-weight:700; color:#fff; text-align:center; cursor:pointer; text-shadow:0 0 16px rgba(143,127,240,.4)}
+.timer-label{text-align:center; color:var(--dim)}
 
-        input { text-align: center; width: 200px; margin-bottom: 20px; }
+/* invisible ink */
+.ink{color:var(--card); cursor:pointer; transition:color .6s; user-select:none}
+.ink.revealed{color:var(--diamonds); text-shadow:0 0 10px rgba(255,201,77,.4)}
 
-        textarea { width: 90%; max-width: 500px; min-height: 100px; margin: 10px 0; resize: vertical; }
+/* hunt */
+.progress-wrap{background:#1c1c26; border-radius:99px; height:14px; overflow:hidden; border:1px solid var(--line)}
+#progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--spade),var(--gold)); transition:width .5s}
+#hints{list-style:none; padding:0; margin:14px 0}
+#hints li{padding:10px 12px; border-left:3px solid var(--line); margin:8px 0; color:var(--dim); border-radius:6px; background:#171720}
+#hints li.done{border-left-color:var(--clubs); color:var(--text)}
+#hints li.done::after{content:' ✅'}
+#secret-word{width:100%; max-width:320px}
 
-        button {
-            background: var(--accent-color);
-            color: #000;
-            border: none;
-            padding: 12px 25px;
-            font-size: 16px;
-            cursor: pointer;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: 0.3s;
-            margin: 5px;
-        }
+/* messages */
+.warning{color:var(--diamonds); font-style:italic; font-size:.9em}
+.bubble{background:#20202c; border-left:3px solid var(--gold); padding:14px; border-radius:10px; white-space:pre-wrap; line-height:1.5}
+.empty{color:var(--dim); font-style:italic}
+#hidden-club{color:#1d1d27; cursor:pointer; font-size:20px}
+#footer-diamond{color:#20202a; cursor:pointer}
 
-        button:hover { opacity: 0.8; transform: scale(1.03); }
-        button.gray { background: #444; color: #fff; }
-
-        /* Основной контент */
-        #main-content, #admin-content {
-            display: none;
-            width: 100%;
-            max-width: 800px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        h1 { color: var(--accent-color); text-shadow: 0 0 10px rgba(187, 134, 252, 0.5); }
-
-        .timer-container {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border: 1px solid #333;
-        }
-
-        .timer { font-size: 2em; font-weight: bold; color: #fff; }
-
-        /* Блок сообщений от разработчика */
-        .dev-messages {
-            background: var(--card-bg);
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 25px 0;
-            text-align: left;
-        }
-
-        .dev-messages h2 {
-            color: var(--accent-color);
-            margin-top: 0;
-            font-size: 1.2em;
-        }
-
-        .warning {
-            color: var(--warn-color);
-            font-size: 0.85em;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
-
-        .message-bubble {
-            background: #2a2a3a;
-            border-left: 3px solid var(--accent-color);
-            padding: 15px;
-            border-radius: 8px;
-            margin: 10px 0;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .empty-msg { color: #555; font-style: italic; }
-
-        /* Квест с мемами */
-        .quest-area {
-            position: relative;
-            height: 500px;
-            background: #151515;
-            border: 1px dashed #333;
-            margin-top: 30px;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .hint {
-            position: absolute;
-            top: 10px; left: 10px;
-            color: #444;
-            font-size: 0.9em;
-            pointer-events: none;
-        }
-
-        .hidden-meme {
-            position: absolute;
-            width: 120px; height: 120px;
-            opacity: 0.03;
-            transition: all 0.4s ease;
-            cursor: crosshair;
-            border-radius: 10px;
-            object-fit: cover;
-            filter: grayscale(100%);
-        }
-
-        .hidden-meme:hover, .hidden-meme.revealed {
-            opacity: 1;
-            transform: scale(1.2);
-            z-index: 10;
-            box-shadow: 0 0 20px var(--accent-color);
-            filter: grayscale(0%);
-        }
-
-        #meme1 { top: 15%; left: 10%; }
-        #meme2 { top: 60%; left: 75%; }
-        #meme3 { top: 35%; left: 45%; }
-        #meme4 { top: 80%; left: 15%; }
-
-        .contact-box {
-            margin-top: 40px;
-            padding: 20px;
-            background: var(--card-bg);
-            border-radius: 10px;
-        }
-
-        .secret-link {
-            color: #555;
-            text-decoration: none;
-            border-bottom: 1px dotted #555;
-            cursor: pointer;
-        }
-        .secret-link:hover { color: var(--accent-color); }
-
-        .error { color: #ff5555; margin-top: 10px; }
-
-        /* Админка */
-        .admin-panel {
-            background: var(--card-bg);
-            border: 2px solid var(--accent-color);
-            border-radius: 10px;
-            padding: 25px;
-            margin: 20px 0;
-            text-align: left;
-        }
-
-        .admin-panel h2 { color: var(--accent-color); margin-top: 0; }
-
-        .instruction {
-            background: #2a2a3a;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.9em;
-            line-height: 1.6;
-            margin: 15px 0;
-            border-left: 3px solid var(--warn-color);
-        }
-
-        .copy-status {
-            color: #55efc4;
-            font-size: 0.9em;
-            margin-top: 10px;
-            min-height: 20px;
-        }
-    </style>
+/* reward modal */
+#reward{position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:60; padding:20px}
+#reward .box{background:var(--card); border:1px solid var(--gold); border-radius:16px; padding:26px; max-width:420px; text-align:center; animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.7); opacity:0}to{transform:scale(1); opacity:1}}
+#reward img{max-width:100%; border-radius:12px}
+#reward h3{color:var(--gold)}
+footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
+</style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+<span class="float-suit" style="left:8%;  animation-delay:0s;   color:var(--spade)">♠</span>
+<span class="float-suit" style="left:28%; animation-delay:3s;   color:var(--hearts)">♥</span>
+<span class="float-suit" style="left:52%; animation-delay:6s;   color:var(--diamonds)">♦</span>
+<span class="float-suit" style="left:74%; animation-delay:9s;   color:var(--clubs)">♣</span>
+<span class="float-suit" style="left:90%; animation-delay:1.5s; color:var(--gold)">♛</span>
 
-    <!-- ЭКРАН ВХОДА -->
-    <div id="login-screen">
-        <h2>🔒 ВХОД В СИСТЕМУ</h2>
-        <p>Введите код доступа:</p>
-        <input type="password" id="pass-input" placeholder="••••">
-        <button onclick="checkPass()">ВОЙТИ</button>
-        <p id="error-msg" class="error"></p>
+<!-- LOGIN -->
+<div id="login">
+  <div class="suits"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></div>
+  <h1>Секретный подарок</h1>
+  <p class="sub">Введи код с бумажки, чтобы войти в Землю Королей</p>
+  <input type="password" id="pass" placeholder="••••••">
+  <button onclick="checkPass()">ВОЙТИ ♠</button>
+  <p class="err" id="err"></p>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div id="logo">
+      <div class="suits"><span id="suit-spade">♠</span><span style="color:var(--hearts)">♥</span><span style="color:var(--diamonds)">♦</span><span style="color:var(--clubs)">♣</span></div>
+      <h1>Земля Королей <span id="snowflake">❄</span></h1>
     </div>
+    <p class="sub">секретный подарок · найди все пасхалки</p>
+  </header>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ (для неё) -->
-    <div id="main-content">
-        <h1>👋 Привет!</h1>
-        <p>Это твой персональный подарок. Здесь есть секреты...</p>
+  <nav>
+    <button data-tab="home" class="active">🏠 Главная</button>
+    <button data-tab="hunt">🃏 Охота</button>
+    <button data-tab="messages">💌 Послания</button>
+    <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
+  </nav>
 
-        <div class="timer-container">
-            <p>До Нового Года осталось:</p>
-            <div class="timer" id="countdown">Загрузка...</div>
-        </div>
-
-        <!-- СООБЩЕНИЯ ОТ РАЗРАБОТЧИКА -->
-        <div class="dev-messages">
-            <h2>💌 Сообщения от разработчика</h2>
-            <p class="warning">⚠️ Сообщения сильно могут задерживаться!</p>
-            <div id="dev-message-display">
-                <p class="empty-msg">Пока пусто...</p>
-            </div>
-        </div>
-
-        <p>🕵️‍♀️ <b>Задание:</b> Найди скрытые мемы из "Земли Королей".<br>Наведи курсор (или тапни на телефоне) на тёмные пятна, чтобы проявить их!</p>
-        
-        <div class="quest-area">
-            <div class="hint">Тут что-то есть...</div>
-            <img src="meme.png"    id="meme1" class="hidden-meme" alt="мем">
-            <img src="meme123.png" id="meme2" class="hidden-meme" alt="мем">
-            <img src="123.png"     id="meme3" class="hidden-meme" alt="мем">
-        </div>
-
-        <div class="contact-box">
-            <p>Хочешь сказать спасибо или ругаться?</p>
-            <a onclick="alert('Я знаю, кто ты 😉\nС Новым Годом!')" class="secret-link">Нажать сюда</a>
-        </div>
-        
-        <br><br>
-        <p style="color: #333; font-size: 0.8em;">Made with ❤️ by Anonymous</p>
+  <!-- HOME -->
+  <section id="home" class="show">
+    <div class="card">
+      <h2>👋 Привет!</h2>
+      <p>Это не просто сайт — это маленькая Земля Королей, спрятанная в подарке. Где-то здесь прячутся <b>8 пасхалок</b>: мемы и секреты. Ищи их по всему сайту — в шапке, в подвале, даже в невидимых чернилах.</p>
+      <p class="ink" id="ink">Секретная строка: ты читаешь невидимые чернила. Коснись меня ещё раз, если уже коснулся — я проявлюсь.</p>
+      <p class="sub">Подсказка: начни с вкладки «🃏 Охота» — там список загадок.</p>
     </div>
-
-    <!-- АДМИНКА (для тебя) -->
-    <div id="admin-content">
-        <h1>⚙️ Панель разработчика</h1>
-        
-        <div class="admin-panel">
-            <h2>✍️ Написать сообщение</h2>
-            <textarea id="message-input" placeholder="Введи текст сообщения..."></textarea>
-            <br>
-            <button onclick="saveMessage()">Сохранить и скопировать</button>
-            <button class="gray" onclick="previewMessage()">Предпросмотр</button>
-            <p class="copy-status" id="copy-status"></p>
-
-            <div class="instruction">
-                <b>📋 Инструкция, как отправить:</b><br>
-                1. Напиши текст выше → нажми «Сохранить и скопировать»<br>
-                2. Текст скопируется в буфер обмена ✅<br>
-                3. Зайди на GitHub в файл <code>index.html</code> (карандаш ✏️)<br>
-                4. Нажми Ctrl+F, найди строку <code>const DEV_MESSAGE =</code><br>
-                5. Вставь свой текст между кавычками<br>
-                6. Нажми «Commit changes»<br>
-                7. Через 1-2 минуты она увидит сообщение 💌
-            </div>
-
-            <p style="color: #555; font-size: 0.85em;">
-                Сейчас на сайте у неё отображается:<br>
-                <span id="current-message" style="color: #e0e0e0;">(пусто)</span>
-            </p>
-        </div>
-
-        <button class="gray" onclick="logout()">Выйти</button>
+    <div class="card">
+      <p class="timer-label">До Нового Года осталось:</p>
+      <div class="timer" id="countdown">…</div>
+      <p class="sub" style="text-align:center">время любит внимание…</p>
     </div>
+  </section>
 
-    <script>
-        // ============ НАСТРОЙКИ ============
-        const SECRET_CODE = "BestFriend";          // пароль для неё
-        const ADMIN_CODE = "Tolik1234";      // пароль для тебя
-        
-        // Сюда вставляй сообщения, которые она увидит на сайте
-        const DEV_MESSAGE = "";              // <-- сюда вставляй текст после копирования
-        
-        // ===================================
+  <!-- HUNT -->
+  <section id="hunt">
+    <div class="card">
+      <h2>🃏 Охота за пасхалками</h2>
+      <p>Найдено: <b id="egg-count">0</b> / 8</p>
+      <div class="progress-wrap"><div id="progress-bar"></div></div>
+      <ul id="hints">
+        <li data-egg="1">Пиковый король не любит, когда его трогают… трижды.</li>
+        <li data-egg="2">В самом низу, где подвал, прячется бубновый знак.</li>
+        <li data-egg="3">Невидимые чернила проявляются от прикосновения.</li>
+        <li data-egg="4">Шепни имя самого счастливого короля в поле ниже.</li>
+        <li data-egg="5">Время любит двойные клики.</li>
+        <li data-egg="6">Трефовый знак спрятан в конце посланий.</li>
+        <li data-egg="7">Постучи по гербу (заголовку) пять раз.</li>
+        <li data-egg="8">Снежинка хранит секрет.</li>
+      </ul>
+      <input id="secret-word" placeholder="шепни секретное слово…">
+    </div>
+  </section>
 
-        function checkPass() {
-            const input = document.getElementById('pass-input').value;
-            if (input === SECRET_CODE) {
-                enterAsUser();
-            } else if (input === ADMIN_CODE) {
-                enterAsAdmin();
-            } else {
-                document.getElementById('error-msg').innerText = "ДОСТУП ЗАПРЕЩЕН";
-            }
-        }
+  <!-- MESSAGES -->
+  <section id="messages">
+    <div class="card">
+      <h2>💌 Сообщения от разработчика</h2>
+      <p class="warning">⚠️ Сообщения сильно могут задерживаться!</p>
+      <div id="dev-display"><p class="empty">Пока пусто…</p></div>
+    </div>
+    <div class="card">
+      <p>Хочешь ответить?</p>
+      <button class="ghost" onclick="alert('Я знаю, кто ты 😉\nС Новым Годом!')">Нажать сюда</button>
+      <p style="text-align:right"><span id="hidden-club">♣</span></p>
+    </div>
+  </section>
 
-        function enterAsUser() {
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('main-content').style.display = 'block';
-            startTimer();
-            showDevMessage();
-            enableTapForMemes();
-        }
+  <!-- ADMIN -->
+  <section id="admin">
+    <div class="card">
+      <h2>⚙️ Панель разработчика</h2>
+      <textarea id="msg-input" placeholder="Текст сообщения для неё…" style="width:100%;min-height:100px"></textarea>
+      <br>
+      <button onclick="saveMsg()">Сохранить и скопировать</button>
+      <p id="copy-status" class="sub"></p>
+      <div class="card" style="background:#20202c">
+        <b>📋 Как отправить:</b><br>
+        1. Напиши текст → «Сохранить и скопировать»<br>
+        2. Открой index.html на GitHub (✏️)<br>
+        3. Ctrl+F → найди <code>const DEV_MESSAGE =</code><br>
+        4. Вставь текст между кавычками → Commit<br>
+        5. Через 1–2 мин она увидит 💌
+      </div>
+      <p class="sub">Сейчас на сайте: <span id="cur-msg">(пусто)</span></p>
+      <button class="ghost" onclick="location.reload()">Выйти</button>
+    </div>
+  </section>
 
-        function enterAsAdmin() {
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('admin-content').style.display = 'block';
-            document.getElementById('current-message').innerText = DEV_MESSAGE || "(пусто)";
-        }
+  <footer>
+    Made with ♠ by Anonymous · <span id="footer-diamond">♦</span>
+  </footer>
+</div>
 
-        function logout() {
-            location.reload();
-        }
+<!-- REWARD -->
+<div id="reward">
+  <div class="box">
+    <h3 id="reward-title">Пасхалка найдена!</h3>
+    <div id="reward-body"></div>
+    <button onclick="closeReward()">Забрать ✨</button>
+  </div>
+</div>
 
-        // Показать сообщение от разработчика на её экране
-        function showDevMessage() {
-            const display = document.getElementById('dev-message-display');
-            if (DEV_MESSAGE.trim() === "") {
-                display.innerHTML = '<p class="empty-msg">Пока пусто...</p>';
-            } else {
-                display.innerHTML = '<div class="message-bubble">' + escapeHtml(DEV_MESSAGE) + '</div>';
-            }
-        }
+<script>
+// ===== НАСТРОЙКИ =====
+const SECRET_CODE="BestFriend";
+const ADMIN_CODE="Tolik1234";
+const DEV_MESSAGE=""; // <-- сюда вставляй сообщение из админки
+// =====================
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+const REWARDS={
+ 1:{img:'meme.png',   title:'♠ Пиковый король'},
+ 2:{img:'meme123.png',title:'♦ Бубновый секрет'},
+ 3:{text:'Ты проявил невидимые чернила. Настоящий король терпения 👑', title:'♦ Невидимые чернила'},
+ 4:{img:'123.png',    title:'♥ Самый счастливый король'},
+ 5:{text:'Время двулико, как Янус. Ты это заметил 🕰', title:'♣ Двойной клик'},
+ 6:{text:'Трефовый знак в конце посланий. Ты дочитал до конца ♣', title:'♣ Конец посланий'},
+ 7:{text:'Пять ударов по гербу — и он открылся. Настойчивость! ♛', title:'♛ Герб'},
+ 8:{text:'Снежинка растаяла и оставила секрет: с Новым Годом! ❄', title:'❄ Снежинка'}
+};
+const TOTAL=8;
+let found=JSON.parse(localStorage.getItem('eggs_found')||'[]');
+let wired=false, spadeClicks=0, logoClicks=0, timerClicks=0, timerLast=0;
 
-        // Админка: сохранить и скопировать
-        function saveMessage() {
-            const text = document.getElementById('message-input').value;
-            if (!text.trim()) {
-                document.getElementById('copy-status').innerText = "⚠️ Сначала напиши текст!";
-                document.getElementById('copy-status').style.color = "#ff5555";
-                return;
-            }
-            
-            // Сохраняем локально (для превью)
-            localStorage.setItem('dev_message_draft', text);
-            
-            // Копируем в буфер обмена
-            navigator.clipboard.writeText(text).then(() => {
-                document.getElementById('copy-status').innerText = "✅ Скопировано! Теперь вставь в index.html (строка DEV_MESSAGE)";
-                document.getElementById('copy-status').style.color = "#55efc4";
-            }).catch(() => {
-                // Фоллбэк для старых браузеров
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                document.getElementById('copy-status').innerText = "✅ Скопировано!";
-                document.getElementById('copy-status').style.color = "#55efc4";
-            });
-        }
+function checkPass(){
+  const v=document.getElementById('pass').value;
+  if(v===SECRET_CODE){ enter(false); }
+  else if(v===ADMIN_CODE){ enter(true); }
+  else document.getElementById('err').textContent='ДОСТУП ЗАПРЕЩЕН';
+}
+function enter(isAdmin){
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  if(isAdmin){ document.getElementById('admin-tab').style.display=''; showTab('admin');
+    document.getElementById('cur-msg').textContent=DEV_MESSAGE||'(пусто)'; }
+  else { showTab('home'); }
+  startTimer(); renderDev(); renderEggs(); wireEggs(); startSnow();
+}
+function showTab(name){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('show', s.id===name));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-        function previewMessage() {
-            const text = document.getElementById('message-input').value;
-            document.getElementById('current-message').innerText = text || "(пусто)";
-        }
+function renderDev(){
+  const d=document.getElementById('dev-display');
+  d.innerHTML = DEV_MESSAGE.trim()? '<div class="bubble">'+esc(DEV_MESSAGE)+'</div>' : '<p class="empty">Пока пусто…</p>';
+}
+function esc(t){const d=document.createElement('div'); d.textContent=t; return d.innerHTML;}
 
-        // Тап для мемов на телефоне
-        function enableTapForMemes() {
-            document.querySelectorAll('.hidden-meme').forEach(function(m){
-                m.addEventListener('click', function(){
-                    m.classList.add('revealed');
-                });
-            });
-        }
+function renderEggs(){
+  document.getElementById('egg-count').textContent=found.length;
+  document.getElementById('progress-bar').style.width=(found.length/TOTAL*100)+'%';
+  document.querySelectorAll('#hints li').forEach(li=>li.classList.toggle('done', found.includes(+li.dataset.egg)));
+}
+function foundEgg(id){
+  if(found.includes(id)) return;
+  found.push(id); localStorage.setItem('eggs_found',JSON.stringify(found));
+  renderEggs();
+  const r=REWARDS[id];
+  document.getElementById('reward-title').textContent=r.title||'Пасхалка найдена!';
+  document.getElementById('reward-body').innerHTML = r.img? '<img src="'+r.img+'" alt="мем">' : '<p>'+esc(r.text)+'</p>';
+  if(found.length===TOTAL){
+    document.getElementById('reward-title').textContent='🏆 ВСЕ 8 ПАСХАЛОК НАЙДЕНЫ!';
+    document.getElementById('reward-body').innerHTML += '<p>Ты прошёл всю Землю Королей. С Новым Годом! 🎄</p>';
+    confetti();
+  }
+  document.getElementById('reward').style.display='flex';
+}
+function closeReward(){ document.getElementById('reward').style.display='none'; }
 
-        // Таймер до НГ
-        function startTimer() {
-            const newYear = new Date("January 1, 2027 00:00:00").getTime();
-            const x = setInterval(function() {
-                const now = new Date().getTime();
-                const distance = newYear - now;
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                document.getElementById("countdown").innerHTML = 
-                    days + "д " + hours + "ч " + minutes + "м " + seconds + "с ";
-                if (distance < 0) {
-                    clearInterval(x);
-                    document.getElementById("countdown").innerHTML = "С НОВЫМ ГОДОМ! 🎄";
-                }
-            }, 1000);
-        }
-        
-        document.getElementById('pass-input').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') checkPass();
-        });
-    </script>
+function wireEggs(){
+  if(wired) return; wired=true;
+  document.getElementById('suit-spade').onclick=()=>{ if(++spadeClicks>=3) foundEgg(1); };
+  document.getElementById('footer-diamond').onclick=()=>foundEgg(2);
+  const ink=document.getElementById('ink');
+  ink.onclick=()=>{ ink.classList.add('revealed'); ink.textContent='Ты нашёл невидимые чернила! Секрет: ты внимательнее, чем кажется 👑'; foundEgg(3); };
+  document.getElementById('secret-word').oninput=e=>{ if(e.target.value.trim().toLowerCase()==='феликс') foundEgg(4); };
+  document.getElementById('countdown').onclick=()=>{ const n=Date.now(); if(n-timerLast<500){ foundEgg(5);} timerLast=n; };
+  document.getElementById('hidden-club').onclick=()=>foundEgg(6);
+  document.getElementById('logo').onclick=()=>{ if(++logoClicks>=5) foundEgg(7); };
+  document.getElementById('snowflake').onclick=e=>{ e.stopPropagation(); foundEgg(8); };
+}
+
+function startTimer(){
+  const ny=new Date('January 1, 2027 00:00:00').getTime();
+  setInterval(()=>{
+    const d=ny-Date.now();
+    if(d<0){ document.getElementById('countdown').textContent='С НОВЫМ ГОДОМ! 🎄'; return; }
+    const dd=Math.floor(d/864e5), hh=Math.floor(d%864e5/36e5), mm=Math.floor(d%36e5/6e4), ss=Math.floor(d%6e4/1e3);
+    document.getElementById('countdown').textContent=dd+'д '+hh+'ч '+mm+'м '+ss+'с';
+  },1000);
+}
+
+function saveMsg(){
+  const t=document.getElementById('msg-input').value;
+  const st=document.getElementById('copy-status');
+  if(!t.trim()){ st.textContent='⚠️ Сначала напиши текст'; st.style.color='var(--hearts)'; return; }
+  navigator.clipboard.writeText(t).then(()=>{ st.textContent='✅ Скопировано! Вставь в DEV_MESSAGE'; st.style.color='var(--clubs)'; })
+  .catch(()=>{ st.textContent='✅ Выдели и скопируй вручную'; });
+}
+
+function confetti(){
+  const cols=['#d4af37','#8f7ff0','#ff5d73','#ffc94d','#4dd08c'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');
+    c.style.cssText='position:fixed;top:-10px;left:'+Math.random()*100+'vw;width:9px;height:9px;z-index:99;background:'+cols[i%5]+';transition:top 3s linear,transform 3s linear;border-radius:2px';
+    document.body.appendChild(c);
+    setTimeout(()=>{ c.style.top='110vh'; c.style.transform='rotate('+Math.random()*720+'deg)'; },50);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+function startSnow(){
+  const cv=document.getElementById('snow'), ctx=cv.getContext('2d');
+  let W,H,flakes=[];
+  function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  rs(); addEventListener('resize',rs);
+  for(let i=0;i<60;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1,s:Math.random()*1+.4});
+  (function loop(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,.7)';
+    flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y/40)*.4; if(f.y>H){f.y=-5;f.x=Math.random()*W;} });
+    requestAnimationFrame(loop);
+  })();
+}
+
+document.getElementById('pass').addEventListener('keypress',e=>{ if(e.key==='Enter') checkPass(); });
+</script>
 </body>
 </html>
