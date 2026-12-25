@@ -219,12 +219,9 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   <section id="gallery">
     <div class="card">
       <h2 class="gradient-text">🖼️ Галерея Земли Королей</h2>
-      <p class="sub">Архив мемов. Кликай, чтобы рассмотреть.</p>
-      <div class="gallery-grid">
-        <img src="feliks.png" alt="Феликс" style="width:100%;border-radius:12px;border:1px solid var(--line)">
-        <img src="meme12.png" alt="Вару" style="width:100%;border-radius:12px;border:1px solid var(--line)">
-        <img src="tref.png" alt="Пик" style="width:100%;border-radius:12px;border:1px solid var(--line)">
-        <img src="meme1.png" alt="Психолог" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+      <p class="sub">Открыто: <b id="gallery-count">0</b> / 8. Картинки появляются по мере нахождения пасхалок.</p>
+      <div class="gallery-grid" id="gallery-grid">
+        <p class="empty">Пока пусто. Найди пасхалки, чтобы открыть галерею 🃏</p>
       </div>
     </div>
   </section>
@@ -292,12 +289,12 @@ const DEV_MESSAGE="Привет, сегодня 25 декабря и я дела
 
 const REWARDS={
  1:{img:'tref.png',    title:'♠ Пиковый король'},
- 2:{img:'Feliks.png',  title:'♦ Бубновый король'},
- 3:{text:'meme123.png','Ты проявила невидимые чернила. Настоящий король терпения 👑', title:'♦ Невидимые чернила'},
- 4:{img:'meme1.png',   title:'♥ Самый счастливый король'},
+ 2:{img:'meme12.png',  title:'♦ Бубновый король'},
+ 3:{img:'meme123.png', text:'Ты проявила невидимые чернила. Настоящий король терпения 👑', title:'♦ Невидимые чернила'},
+ 4:{img:'Feliks.png',  title:'♥ Светлейшая Фелица'},
  5:{img:'123.png',     title:'♣ Янус — двуликий бог времени'},
- 6:{img:'meme12.png',  title:'♣ Трефовый король'},
- 7:{text:'meme.png','Пять ударов по гербу — и он открылся. Настойчивость! ♛', title:'♛ Герб'},
+ 6:{img:'meme1.png',   title:'♣ Трефовый король'},
+ 7:{img:'meme.png',    text:'Пять ударов по гербу — и он открылся. Настойчивость! ♛', title:'♛ Герб'},
  8:{img:'varu.png',    title:'❄ Вару с Новым Годом!'}
 };
 const TOTAL=8;
@@ -316,13 +313,24 @@ function enter(isAdmin){
   if(isAdmin){ document.getElementById('admin-tab').style.display=''; showTab('admin');
     document.getElementById('cur-msg').textContent=DEV_MESSAGE||'(пусто)'; }
   else { showTab('home'); }
-  startTimer(); renderDev(); renderEggs(); wireEggs(); startSnow(); initPad();
+  startTimer(); renderDev(); renderEggs(); renderGallery(); wireEggs(); startSnow(); initPad();
 }
 function showTab(name){
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('show', s.id===name));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+function renderGallery(){
+  const grid=document.getElementById('gallery-grid'); if(!grid) return;
+  const items=Object.keys(REWARDS).map(Number).filter(id=>found.includes(id) && REWARDS[id].img);
+  const counter=document.getElementById('gallery-count'); if(counter) counter.textContent=items.length;
+  if(items.length===0){
+    grid.innerHTML='<p class="empty">Пока пусто. Найди пасхалки, чтобы открыть галерею 🃏</p>';
+    return;
+  }
+  grid.innerHTML=items.map(id=>'<img src="'+REWARDS[id].img+'" alt="'+REWARDS[id].title+'" title="'+REWARDS[id].title+'">').join('');
+}
 
 function renderDev(){
   const d=document.getElementById('dev-display');
@@ -338,10 +346,10 @@ function renderEggs(){
 function foundEgg(id){
   if(found.includes(id)) return;
   found.push(id); localStorage.setItem('eggs_found',JSON.stringify(found));
-  renderEggs();
+  renderEggs(); renderGallery();
   const r=REWARDS[id];
   document.getElementById('reward-title').textContent=r.title||'Пасхалка найдена!';
-  document.getElementById('reward-body').innerHTML = r.img? '<img src="'+r.img+'" alt="мем">' : '<p>'+esc(r.text)+'</p>';
+  document.getElementById('reward-body').innerHTML = (r.img? '<img src="'+r.img+'" alt="мем">' : '') + (r.text? '<p style="margin-top:12px">'+esc(r.text)+'</p>' : '');
   if(found.length===TOTAL){
     document.getElementById('reward-title').textContent='🏆 ВСЕ 8 ПАСХАЛОК НАЙДЕНЫ!';
     document.getElementById('reward-body').innerHTML += '<p>Ты прошла всю Землю Королей. С Новым Годом! 🎄</p>';
