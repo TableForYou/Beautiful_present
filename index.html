@@ -10,6 +10,7 @@
             --text-color: #e0e0e0;
             --accent-color: #bb86fc;
             --card-bg: #1e1e1e;
+            --warn-color: #ffb86c;
         }
 
         body {
@@ -28,10 +29,8 @@
         /* Экран входа */
         #login-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: #000;
             display: flex;
             flex-direction: column;
@@ -40,38 +39,39 @@
             z-index: 1000;
         }
 
-        input {
+        input, textarea {
             background: #222;
             border: 1px solid #444;
             color: #fff;
             padding: 15px;
-            font-size: 18px;
+            font-size: 16px;
             border-radius: 5px;
-            text-align: center;
-            margin-bottom: 20px;
             outline: none;
-            width: 200px;
+            font-family: inherit;
         }
+
+        input { text-align: center; width: 200px; margin-bottom: 20px; }
+
+        textarea { width: 90%; max-width: 500px; min-height: 100px; margin: 10px 0; resize: vertical; }
 
         button {
             background: var(--accent-color);
             color: #000;
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
+            padding: 12px 25px;
+            font-size: 16px;
             cursor: pointer;
             font-weight: bold;
             border-radius: 5px;
             transition: 0.3s;
+            margin: 5px;
         }
 
-        button:hover {
-            opacity: 0.8;
-            transform: scale(1.05);
-        }
+        button:hover { opacity: 0.8; transform: scale(1.03); }
+        button.gray { background: #444; color: #fff; }
 
         /* Основной контент */
-        #main-content {
+        #main-content, #admin-content {
             display: none;
             width: 100%;
             max-width: 800px;
@@ -79,12 +79,8 @@
             text-align: center;
         }
 
-        h1 {
-            color: var(--accent-color);
-            text-shadow: 0 0 10px rgba(187, 134, 252, 0.5);
-        }
+        h1 { color: var(--accent-color); text-shadow: 0 0 10px rgba(187, 134, 252, 0.5); }
 
-        /* Таймер */
         .timer-container {
             background: var(--card-bg);
             padding: 20px;
@@ -93,13 +89,45 @@
             border: 1px solid #333;
         }
 
-        .timer {
-            font-size: 2em;
-            font-weight: bold;
-            color: #fff;
+        .timer { font-size: 2em; font-weight: bold; color: #fff; }
+
+        /* Блок сообщений от разработчика */
+        .dev-messages {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
         }
 
-        /* Поиск мемов (Квест) */
+        .dev-messages h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+
+        .warning {
+            color: var(--warn-color);
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .message-bubble {
+            background: #2a2a3a;
+            border-left: 3px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .empty-msg { color: #555; font-style: italic; }
+
+        /* Квест с мемами */
         .quest-area {
             position: relative;
             height: 500px;
@@ -112,19 +140,16 @@
 
         .hint {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            top: 10px; left: 10px;
             color: #444;
             font-size: 0.9em;
             pointer-events: none;
         }
 
-        /* Скрытые мемы */
         .hidden-meme {
             position: absolute;
-            width: 120px;
-            height: 120px;
-            opacity: 0.03; /* Почти невидимы */
+            width: 120px; height: 120px;
+            opacity: 0.03;
             transition: all 0.4s ease;
             cursor: crosshair;
             border-radius: 10px;
@@ -132,7 +157,7 @@
             filter: grayscale(100%);
         }
 
-        .hidden-meme:hover {
+        .hidden-meme:hover, .hidden-meme.revealed {
             opacity: 1;
             transform: scale(1.2);
             z-index: 10;
@@ -140,13 +165,11 @@
             filter: grayscale(0%);
         }
 
-        /* Позиции мемов */
         #meme1 { top: 15%; left: 10%; }
         #meme2 { top: 60%; left: 75%; }
         #meme3 { top: 35%; left: 45%; }
         #meme4 { top: 80%; left: 15%; }
 
-        /* Форма связи */
         .contact-box {
             margin-top: 40px;
             padding: 20px;
@@ -160,14 +183,37 @@
             border-bottom: 1px dotted #555;
             cursor: pointer;
         }
-        
-        .secret-link:hover {
-            color: var(--accent-color);
+        .secret-link:hover { color: var(--accent-color); }
+
+        .error { color: #ff5555; margin-top: 10px; }
+
+        /* Админка */
+        .admin-panel {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: left;
         }
 
-        .error {
-            color: #ff5555;
+        .admin-panel h2 { color: var(--accent-color); margin-top: 0; }
+
+        .instruction {
+            background: #2a2a3a;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin: 15px 0;
+            border-left: 3px solid var(--warn-color);
+        }
+
+        .copy-status {
+            color: #55efc4;
+            font-size: 0.9em;
             margin-top: 10px;
+            min-height: 20px;
         }
     </style>
 </head>
@@ -182,40 +228,37 @@
         <p id="error-msg" class="error"></p>
     </div>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <!-- ОСНОВНОЙ КОНТЕНТ (для неё) -->
     <div id="main-content">
         <h1>👋 Привет!</h1>
         <p>Это твой персональный подарок. Здесь есть секреты...</p>
 
-        <!-- ТАЙМЕР ДО НГ -->
         <div class="timer-container">
             <p>До Нового Года осталось:</p>
             <div class="timer" id="countdown">Загрузка...</div>
         </div>
 
-        <!-- КВЕСТ С МЕМАМИ -->
-        <p>🕵️‍♀️ <b>Задание:</b> Найди скрытые мемы из "Земли Королей".<br>Наведи курсор на тёмные пятна, чтобы проявить их!</p>
+        <!-- СООБЩЕНИЯ ОТ РАЗРАБОТЧИКА -->
+        <div class="dev-messages">
+            <h2>💌 Сообщения от разработчика</h2>
+            <p class="warning">⚠️ Сообщения сильно могут задерживаться!</p>
+            <div id="dev-message-display">
+                <p class="empty-msg">Пока пусто...</p>
+            </div>
+        </div>
+
+        <p>🕵️‍♀️ <b>Задание:</b> Найди скрытые мемы из "Земли Королей".<br>Наведи курсор (или тапни на телефоне) на тёмные пятна, чтобы проявить их!</p>
         
         <div class="quest-area">
             <div class="hint">Тут что-то есть...</div>
-            
-            <!-- МЕМ 1: Феликс (ссылка на арт) -->
-            <img src="https://i.pinimg.com/736x/8f/3e/6d/8f3e6d8f3e6d8f3e6d8f3e6d8f3e6d8f.jpg" id="meme1" class="hidden-meme" alt="Феликс" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Felix'">
-            
-            <!-- МЕМ 2: Вару -->
-            <img src="https://i.pinimg.com/736x/1a/2b/3c/1a2b3c1a2b3c1a2b3c1a2b3c1a2b3c1a.jpg" id="meme2" class="hidden-meme" alt="Вару" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Varu'">
-            
-            <!-- МЕМ 3: Пик -->
-            <img src="https://i.pinimg.com/736x/4d/5e/6f/4d5e6f4d5e6f4d5e6f4d5e6f4d5e6f4d.jpg" id="meme3" class="hidden-meme" alt="Пик" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Pik'">
-            
-            <!-- МЕМ 4: Чемоданте -->
-            <img src="https://i.pinimg.com/736x/7g/8h/9i/7g8h9i7g8h9i7g8h9i7g8h9i7g8h9i7g.jpg" id="meme4" class="hidden-meme" alt="Чемоданте" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Chemo'">
+            <img src="felix.jpg" id="meme1" class="hidden-meme" alt="Феликс" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Felix'">
+            <img src="varu.jpg" id="meme2" class="hidden-meme" alt="Вару" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Varu'">
+            <img src="pik.jpg" id="meme3" class="hidden-meme" alt="Пик" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Pik'">
+            <img src="chemo.jpg" id="meme4" class="hidden-meme" alt="Чемоданте" onerror="this.src='https://via.placeholder.com/120/bb86fc/000000?text=Chemo'">
         </div>
 
-        <!-- СВЯЗЬ -->
         <div class="contact-box">
             <p>Хочешь сказать спасибо или ругаться?</p>
-            <!-- При нажатии появится alert. Можешь поменять текст внутри alert('...') -->
             <a onclick="alert('Я знаю, кто ты 😉\nС Новым Годом!')" class="secret-link">Нажать сюда</a>
         </div>
         
@@ -223,37 +266,148 @@
         <p style="color: #333; font-size: 0.8em;">Made with ❤️ by Anonymous</p>
     </div>
 
-    <script>
-        // --- НАСТРОЙКИ ---
-        const SECRET_CODE = "Bestfriend"; // <-- ПОМЕНЯЙ ПАРОЛЬ ЗДЕСЬ
+    <!-- АДМИНКА (для тебя) -->
+    <div id="admin-content">
+        <h1>⚙️ Панель разработчика</h1>
         
+        <div class="admin-panel">
+            <h2>✍️ Написать сообщение</h2>
+            <textarea id="message-input" placeholder="Введи текст сообщения..."></textarea>
+            <br>
+            <button onclick="saveMessage()">Сохранить и скопировать</button>
+            <button class="gray" onclick="previewMessage()">Предпросмотр</button>
+            <p class="copy-status" id="copy-status"></p>
+
+            <div class="instruction">
+                <b>📋 Инструкция, как отправить:</b><br>
+                1. Напиши текст выше → нажми «Сохранить и скопировать»<br>
+                2. Текст скопируется в буфер обмена ✅<br>
+                3. Зайди на GitHub в файл <code>index.html</code> (карандаш ✏️)<br>
+                4. Нажми Ctrl+F, найди строку <code>const DEV_MESSAGE =</code><br>
+                5. Вставь свой текст между кавычками<br>
+                6. Нажми «Commit changes»<br>
+                7. Через 1-2 минуты она увидит сообщение 💌
+            </div>
+
+            <p style="color: #555; font-size: 0.85em;">
+                Сейчас на сайте у неё отображается:<br>
+                <span id="current-message" style="color: #e0e0e0;">(пусто)</span>
+            </p>
+        </div>
+
+        <button class="gray" onclick="logout()">Выйти</button>
+    </div>
+
+    <script>
+        // ============ НАСТРОЙКИ ============
+        const SECRET_CODE = "BestFriend";          // пароль для неё
+        const ADMIN_CODE = "Tolik1234";      // пароль для тебя
+        
+        // Сюда вставляй сообщения, которые она увидит на сайте
+        const DEV_MESSAGE = "";              // <-- сюда вставляй текст после копирования
+        
+        // ===================================
+
         function checkPass() {
             const input = document.getElementById('pass-input').value;
             if (input === SECRET_CODE) {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-                startTimer();
+                enterAsUser();
+            } else if (input === ADMIN_CODE) {
+                enterAsAdmin();
             } else {
                 document.getElementById('error-msg').innerText = "ДОСТУП ЗАПРЕЩЕН";
             }
         }
 
-        // Таймер до НГ 2027
+        function enterAsUser() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            startTimer();
+            showDevMessage();
+            enableTapForMemes();
+        }
+
+        function enterAsAdmin() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+            document.getElementById('current-message').innerText = DEV_MESSAGE || "(пусто)";
+        }
+
+        function logout() {
+            location.reload();
+        }
+
+        // Показать сообщение от разработчика на её экране
+        function showDevMessage() {
+            const display = document.getElementById('dev-message-display');
+            if (DEV_MESSAGE.trim() === "") {
+                display.innerHTML = '<p class="empty-msg">Пока пусто...</p>';
+            } else {
+                display.innerHTML = '<div class="message-bubble">' + escapeHtml(DEV_MESSAGE) + '</div>';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Админка: сохранить и скопировать
+        function saveMessage() {
+            const text = document.getElementById('message-input').value;
+            if (!text.trim()) {
+                document.getElementById('copy-status').innerText = "⚠️ Сначала напиши текст!";
+                document.getElementById('copy-status').style.color = "#ff5555";
+                return;
+            }
+            
+            // Сохраняем локально (для превью)
+            localStorage.setItem('dev_message_draft', text);
+            
+            // Копируем в буфер обмена
+            navigator.clipboard.writeText(text).then(() => {
+                document.getElementById('copy-status').innerText = "✅ Скопировано! Теперь вставь в index.html (строка DEV_MESSAGE)";
+                document.getElementById('copy-status').style.color = "#55efc4";
+            }).catch(() => {
+                // Фоллбэк для старых браузеров
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                document.getElementById('copy-status').innerText = "✅ Скопировано!";
+                document.getElementById('copy-status').style.color = "#55efc4";
+            });
+        }
+
+        function previewMessage() {
+            const text = document.getElementById('message-input').value;
+            document.getElementById('current-message').innerText = text || "(пусто)";
+        }
+
+        // Тап для мемов на телефоне
+        function enableTapForMemes() {
+            document.querySelectorAll('.hidden-meme').forEach(function(m){
+                m.addEventListener('click', function(){
+                    m.classList.add('revealed');
+                });
+            });
+        }
+
+        // Таймер до НГ
         function startTimer() {
             const newYear = new Date("January 1, 2027 00:00:00").getTime();
-            
             const x = setInterval(function() {
                 const now = new Date().getTime();
                 const distance = newYear - now;
-
                 const days = Math.floor(distance / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
                 document.getElementById("countdown").innerHTML = 
                     days + "д " + hours + "ч " + minutes + "м " + seconds + "с ";
-
                 if (distance < 0) {
                     clearInterval(x);
                     document.getElementById("countdown").innerHTML = "С НОВЫМ ГОДОМ! 🎄";
@@ -261,20 +415,9 @@
             }, 1000);
         }
         
-        // Enter для входа
         document.getElementById('pass-input').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') checkPass();
         });
-        // Чтобы мемы открывались по тапу на телефоне
-document.querySelectorAll('.hidden-meme').forEach(function(m){
-    m.addEventListener('click', function(){
-        m.style.opacity = '1';
-        m.style.transform = 'scale(1.2)';
-        m.style.filter = 'grayscale(0%)';
-        m.style.boxShadow = '0 0 20px #bb86fc';
-        m.style.zIndex = '10';
-    });
-});
     </script>
 </body>
 </html>
