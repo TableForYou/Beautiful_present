@@ -100,10 +100,11 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   </header>
 
   <nav>
-    <button data-tab="home" class="active">🏠 Главная</button>
-    <button data-tab="hunt">🃏 Охота</button>
-    <button data-tab="messages">💌 Послания</button>
-    <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
+  <button data-tab="home" class="active">🏠 Главная</button>
+  <button data-tab="hunt">🃏 Охота</button>
+  <button data-tab="messages">💌 Послания</button>
+  <button data-tab="draw">🎨 Творчество</button>
+  <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
   </nav>
 
   <section id="home" class="show">
@@ -149,6 +150,26 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
       <p>Хочешь ответить?</p>
       <button class="ghost" onclick="alert('Я знаю, кто ты 😉\nС Новым Годом!')">Нажать сюда</button>
       <p style="text-align:right"><span id="hidden-club">♣</span></p>
+    </div>
+  </section>
+    <section id="draw">
+    <div class="card">
+      <h2>🎨 Нарисуй что-нибудь</h2>
+      <p class="sub">Ты же художница — оставь след на этом сайте. Кисть, цвета, сохранение — всё твоё.</p>
+      <canvas id="pad" width="600" height="360" style="background:#fff;border-radius:12px;touch-action:none;max-width:100%;cursor:crosshair"></canvas>
+      <div style="margin-top:10px">
+        <button class="ghost" onclick="setColor('#0b0b10')">⬛</button>
+        <button class="ghost" onclick="setColor('#d4af37')">🟨</button>
+        <button class="ghost" onclick="setColor('#ff5d73')">🟥</button>
+        <button class="ghost" onclick="setColor('#8f7ff0')">🟪</button>
+        <button class="ghost" onclick="setColor('#4dd08c')">🟩</button>
+        <button class="ghost" onclick="setColor('#ffc94d')">🟧</button>
+        <button class="ghost" onclick="setBrush(3)">тонко</button>
+        <button class="ghost" onclick="setBrush(8)">средне</button>
+        <button class="ghost" onclick="setBrush(16)">толсто</button>
+        <button class="ghost" onclick="clearPad()">стереть</button>
+        <button onclick="savePad()">скачать 🖼️</button>
+      </div>
     </div>
   </section>
 
@@ -309,6 +330,23 @@ function startSnow(){
 }
 
 document.getElementById('pass').addEventListener('keypress',e=>{ if(e.key==='Enter') checkPass(); });
+
+// холст
+let drawColor='#0b0b10', drawSize=8, drawing=false, lastX=0,lastY=0;
+function setColor(c){drawColor=c;}
+function setBrush(s){drawSize=s;}
+function clearPad(){const cv=document.getElementById('pad');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);}
+function savePad(){const a=document.createElement('a');a.download='my-art.png';a.href=document.getElementById('pad').toDataURL();a.click();}
+(function initPad(){
+  const cv=document.getElementById('pad'); if(!cv) return;
+  const ctx=cv.getContext('2d'); ctx.lineCap='round'; ctx.lineJoin='round';
+  function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)};}
+  function down(e){drawing=true;const p=pos(e);lastX=p.x;lastY=p.y;e.preventDefault();}
+  function move(e){if(!drawing)return;const p=pos(e);ctx.strokeStyle=drawColor;ctx.lineWidth=drawSize;ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(p.x,p.y);ctx.stroke();lastX=p.x;lastY=p.y;e.preventDefault();}
+  function up(){drawing=false;}
+  cv.addEventListener('mousedown',down);cv.addEventListener('mousemove',move);addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',down,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',up);
+})();
 </script>
 </body>
 </html>
