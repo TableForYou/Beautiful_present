@@ -7,8 +7,14 @@
 <style>
 :root{
   --bg:#0b0b10; --card:#15151d; --line:#2a2a36;
-  --gold:#d4af37; --text:#e8e6e3; --dim:#8a8794;
-  --spade:#8f7ff0; --hearts:#ff5d73; --diamonds:#ffc94d; --clubs:#4dd08c;
+  --gold:#d4af37; --gold-light:#f4d03f; --gold-dark:#b8912b;
+  --text:#e8e6e3; --dim:#8a8794;
+  --spade:#8f7ff0; --spade-glow:#6a5acd;
+  --hearts:#ff5d73; --hearts-glow:#ff1493;
+  --diamonds:#ffc94d; --diamonds-glow:#ff8c00;
+  --clubs:#4dd08c; --clubs-glow:#00fa9a;
+  --cyan:#00d4ff; --purple:#9b59b6; --orange:#ff6b35;
+  --rose:#e91e63; --teal:#00bcd4; --amber:#ff9800;
 }
 *{box-sizing:border-box}
 body{
@@ -18,62 +24,118 @@ body{
   overflow-x:hidden;
 }
 h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif; letter-spacing:.5px}
+
+/* Градиентный текст */
+.gradient-text{
+  background:linear-gradient(135deg,var(--gold),var(--diamonds),var(--orange));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
 #snow{position:fixed; inset:0; pointer-events:none; z-index:0}
 .float-suit{position:fixed; font-size:28px; opacity:.07; pointer-events:none; z-index:0; animation:floaty 14s linear infinite}
 @keyframes floaty{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-10vh) rotate(360deg)}}
+
 #login{position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:50; text-align:center; padding:20px}
 #login .suits{font-size:34px; letter-spacing:12px; margin-bottom:10px}
-#login .suits span:nth-child(1){color:var(--spade)} #login .suits span:nth-child(2){color:var(--hearts)}
-#login .suits span:nth-child(3){color:var(--diamonds)} #login .suits span:nth-child(4){color:var(--clubs)}
+#login .suits span:nth-child(1){color:var(--spade); text-shadow:0 0 20px var(--spade-glow)} 
+#login .suits span:nth-child(2){color:var(--hearts); text-shadow:0 0 20px var(--hearts-glow)}
+#login .suits span:nth-child(3){color:var(--diamonds); text-shadow:0 0 20px var(--diamonds-glow)} 
+#login .suits span:nth-child(4){color:var(--clubs); text-shadow:0 0 20px var(--clubs-glow)}
 #login h1{color:var(--gold); text-shadow:0 0 24px rgba(212,175,55,.4); margin:.2em 0}
 input,textarea{background:#1c1c26; border:1px solid var(--line); color:#fff; padding:14px; font-size:16px; border-radius:10px; outline:none; font-family:inherit}
 input:focus,textarea:focus{border-color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.25)}
 #pass{width:220px; text-align:center; margin:14px 0}
-button{background:linear-gradient(135deg,var(--gold),#b8912b); color:#141414; border:none; padding:13px 26px; font-size:16px; font-weight:700; border-radius:10px; cursor:pointer; transition:.25s; margin:4px}
+button{background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#141414; border:none; padding:13px 26px; font-size:16px; font-weight:700; border-radius:10px; cursor:pointer; transition:.25s; margin:4px}
 button:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(212,175,55,.3)}
 button.ghost{background:#23232e; color:var(--text)}
+button.ghost:hover{background:#2a2a36; box-shadow:0 4px 12px rgba(0,0,0,.3)}
+button.spade{background:linear-gradient(135deg,var(--spade),var(--spade-glow)); color:#fff}
+button.hearts{background:linear-gradient(135deg,var(--hearts),var(--hearts-glow)); color:#fff}
+button.diamonds{background:linear-gradient(135deg,var(--diamonds),var(--diamonds-glow)); color:#141414}
+button.clubs{background:linear-gradient(135deg,var(--clubs),var(--clubs-glow)); color:#141414}
 .err{color:var(--hearts); min-height:20px; margin-top:8px}
+
 #app{display:none; position:relative; z-index:1; max-width:860px; margin:0 auto; padding:20px}
 header{text-align:center; padding:10px 0 0}
 #logo{cursor:pointer; user-select:none}
 #logo .suits{font-size:26px; letter-spacing:10px}
 #logo h1{color:var(--gold); margin:.1em 0; text-shadow:0 0 20px rgba(212,175,55,.35)}
-#suit-spade{color:var(--spade); cursor:pointer}
-#snowflake{cursor:pointer; color:#bfe3ff}
+#suit-spade{color:var(--spade); cursor:pointer; transition:.3s}
+#suit-spade:hover{text-shadow:0 0 15px var(--spade-glow)}
+#snowflake{cursor:pointer; color:#bfe3ff; transition:.3s}
+#snowflake:hover{text-shadow:0 0 15px #00d4ff}
 .sub{color:var(--dim); font-size:.95em}
 nav{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:18px 0}
 nav button{background:#1c1c26; color:var(--text); font-weight:600}
-nav button.active{background:linear-gradient(135deg,var(--gold),#b8912b); color:#141414}
+nav button.active{background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#141414}
 section{display:none}
 section.show{display:block; animation:fade .5s ease}
 @keyframes fade{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
-.card{background:linear-gradient(180deg,#181822,#14141c); border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+/* Карточки с цветными рамками */
+.card{background:linear-gradient(180deg,#181822,#14141c); border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 10px 30px rgba(0,0,0,.4); transition:.3s}
+.card:hover{border-color:var(--gold); box-shadow:0 10px 40px rgba(212,175,55,.15)}
 .card h2{color:var(--gold); margin-top:0}
-.timer{font-size:2.1em; font-weight:700; color:#fff; text-align:center; cursor:pointer; text-shadow:0 0 16px rgba(143,127,240,.4)}
+.card.spade-card{border-left:3px solid var(--spade)}
+.card.hearts-card{border-left:3px solid var(--hearts)}
+.card.diamonds-card{border-left:3px solid var(--diamonds)}
+.card.clubs-card{border-left:3px solid var(--clubs)}
+
+.timer{font-size:2.1em; font-weight:700; color:#fff; text-align:center; cursor:pointer; text-shadow:0 0 16px rgba(143,127,240,.4); transition:.3s}
+.timer:hover{text-shadow:0 0 24px rgba(143,127,240,.6)}
 .timer-label{text-align:center; color:var(--dim)}
+
 .ink{color:var(--card); cursor:pointer; transition:color .6s; user-select:none}
 .ink.revealed{color:var(--diamonds); text-shadow:0 0 10px rgba(255,201,77,.4)}
+
 .progress-wrap{background:#1c1c26; border-radius:99px; height:14px; overflow:hidden; border:1px solid var(--line)}
-#progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--spade),var(--gold)); transition:width .5s}
+#progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--spade),var(--gold),var(--diamonds)); transition:width .5s}
 #hints{list-style:none; padding:0; margin:14px 0}
-#hints li{padding:10px 12px; border-left:3px solid var(--line); margin:8px 0; color:var(--dim); border-radius:6px; background:#171720}
+#hints li{padding:10px 12px; border-left:3px solid var(--line); margin:8px 0; color:var(--dim); border-radius:6px; background:#171720; transition:.3s}
+#hints li:hover{border-left-color:var(--cyan); background:#1a1a24}
 #hints li.done{border-left-color:var(--clubs); color:var(--text)}
 #hints li.done::after{content:' ✅'}
 #secret-word{width:100%; max-width:320px}
+
 .warning{color:var(--diamonds); font-style:italic; font-size:.9em}
 .bubble{background:#20202c; border-left:3px solid var(--gold); padding:14px; border-radius:10px; white-space:pre-wrap; line-height:1.5}
 .empty{color:var(--dim); font-style:italic}
-#hidden-club{color:#1d1d27; cursor:pointer; font-size:20px}
-#footer-diamond{color:#20202a; cursor:pointer}
+#hidden-club{color:#1d1d27; cursor:pointer; font-size:20px; transition:.3s}
+#hidden-club:hover{color:var(--clubs); text-shadow:0 0 10px var(--clubs-glow)}
+#footer-diamond{color:#20202a; cursor:pointer; transition:.3s}
+#footer-diamond:hover{color:var(--diamonds); text-shadow:0 0 10px var(--diamonds-glow)}
+
 #reward{position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:60; padding:20px}
-#reward .box{background:var(--card); border:1px solid var(--gold); border-radius:16px; padding:26px; max-width:420px; text-align:center; animation:pop .4s ease}
+#reward .box{background:var(--card); border:1px solid var(--gold); border-radius:16px; padding:26px; max-width:420px; text-align:center; animation:pop .4s ease; box-shadow:0 0 40px rgba(212,175,55,.3)}
 @keyframes pop{from{transform:scale(.7); opacity:0}to{transform:scale(1); opacity:1}}
-#reward img{max-width:100%; border-radius:12px}
+#reward img{max-width:100%; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #reward h3{color:var(--gold)}
+
 footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
+
+/* Галерея */
+.gallery-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.gallery-grid img{width:100%; border-radius:12px; border:1px solid var(--line); transition:.3s; cursor:pointer}
+.gallery-grid img:hover{transform:scale(1.05); border-color:var(--gold); box-shadow:0 8px 24px rgba(212,175,55,.3)}
+
+/* Холст */
+#pad{background:#fff; border-radius:12px; touch-action:none; max-width:100%; cursor:crosshair; box-shadow:0 4px 16px rgba(0,0,0,.3)}
+
+/* Анимированный фон */
+@keyframes bgShift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.animated-bg{
+  background:linear-gradient(-45deg,#0b0b10,#1a1a26,#2a1a36,#1a2a36);
+  background-size:400% 400%;
+  animation:bgShift 15s ease infinite;
+}
 </style>
 </head>
-<body>
+<body class="animated-bg">
 <canvas id="snow"></canvas>
 <span class="float-suit" style="left:8%;  animation-delay:0s;   color:var(--spade)">♠</span>
 <span class="float-suit" style="left:28%; animation-delay:3s;   color:var(--hearts)">♥</span>
@@ -83,10 +145,10 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
 
 <div id="login">
   <div class="suits"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></div>
-  <h1>Секретный подарок</h1>
+  <h1 class="gradient-text">Секретный подарок</h1>
   <p class="sub">Введи код с бумажки, чтобы войти в Землю Королей</p>
   <input type="password" id="pass" placeholder="••••••">
-  <button onclick="checkPass()">ВОЙТИ ♠</button>
+  <button onclick="checkPass()" class="spade">ВОЙТИ ♠</button>
   <p class="err" id="err"></p>
 </div>
 
@@ -94,27 +156,28 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   <header>
     <div id="logo">
       <div class="suits"><span id="suit-spade">♠</span><span style="color:var(--hearts)">♥</span><span style="color:var(--diamonds)">♦</span><span style="color:var(--clubs)">♣</span></div>
-      <h1>Земля Королей <span id="snowflake">❄</span></h1>
+      <h1 class="gradient-text">Земля Королей <span id="snowflake">❄</span></h1>
     </div>
     <p class="sub">секретный подарок · найди все пасхалки</p>
   </header>
 
   <nav>
-  <button data-tab="home" class="active">🏠 Главная</button>
-  <button data-tab="hunt">🃏 Охота</button>
-  <button data-tab="messages">💌 Послания</button>
-  <button data-tab="draw">🎨 Творчество</button>
-  <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
+    <button data-tab="home" class="active">🏠 Главная</button>
+    <button data-tab="hunt">🃏 Охота</button>
+    <button data-tab="messages">💌 Послания</button>
+    <button data-tab="gallery">🖼️ Галерея</button>
+    <button data-tab="draw">🎨 Творчество</button>
+    <button data-tab="admin" id="admin-tab" style="display:none">⚙️ Панель</button>
   </nav>
 
   <section id="home" class="show">
-    <div class="card">
-      <h2>👋 Привет!</h2>
+    <div class="card spade-card">
+      <h2 class="gradient-text">👋 Привет!</h2>
       <p>Это не просто сайт — это маленькая Земля Королей, спрятанная в подарке. Где-то здесь прячутся <b>8 пасхалок</b>: мемы и секреты. Ищи их по всему сайту — в шапке, в подвале, даже в невидимых чернилах.</p>
       <p class="ink" id="ink">Секретная строка: ты читаешь невидимые чернила. Коснись меня ещё раз, если уже коснулся — я проявлюсь.</p>
       <p class="sub">Подсказка: начни с вкладки «🃏 Охота» — там список загадок.</p>
     </div>
-    <div class="card">
+    <div class="card hearts-card">
       <p class="timer-label">До Нового Года осталось:</p>
       <div class="timer" id="countdown">…</div>
       <p class="sub" style="text-align:center">время любит внимание…</p>
@@ -122,8 +185,8 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   </section>
 
   <section id="hunt">
-    <div class="card">
-      <h2>🃏 Охота за пасхалками</h2>
+    <div class="card diamonds-card">
+      <h2 class="gradient-text">🃏 Охота за пасхалками</h2>
       <p>Найдено: <b id="egg-count">0</b> / 8</p>
       <div class="progress-wrap"><div id="progress-bar"></div></div>
       <ul id="hints">
@@ -141,8 +204,8 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
   </section>
 
   <section id="messages">
-    <div class="card">
-      <h2>💌 Сообщения от разработчика</h2>
+    <div class="card clubs-card">
+      <h2 class="gradient-text">💌 Сообщения от разработчика</h2>
       <p class="warning">⚠️ Сообщения сильно могут задерживаться!</p>
       <div id="dev-display"><p class="empty">Пока пусто…</p></div>
     </div>
@@ -152,11 +215,25 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
       <p style="text-align:right"><span id="hidden-club">♣</span></p>
     </div>
   </section>
-    <section id="draw">
+
+  <section id="gallery">
     <div class="card">
-      <h2>🎨 Нарисуй что-нибудь</h2>
+      <h2 class="gradient-text">🖼️ Галерея Земли Королей</h2>
+      <p class="sub">Архив мемов. Кликай, чтобы рассмотреть.</p>
+      <div class="gallery-grid">
+        <img src="feliks.png" alt="Феликс" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+        <img src="meme12.png" alt="Вару" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+        <img src="tref.png" alt="Пик" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+        <img src="meme1.png" alt="Психолог" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+      </div>
+    </div>
+  </section>
+
+  <section id="draw">
+    <div class="card">
+      <h2 class="gradient-text">🎨 Нарисуй что-нибудь</h2>
       <p class="sub">Ты же художница — оставь след на этом сайте. Кисть, цвета, сохранение — всё твоё.</p>
-      <canvas id="pad" width="600" height="360" style="background:#fff;border-radius:12px;touch-action:none;max-width:100%;cursor:crosshair"></canvas>
+      <canvas id="pad" width="600" height="360"></canvas>
       <div style="margin-top:10px">
         <button class="ghost" onclick="setColor('#0b0b10')">⬛</button>
         <button class="ghost" onclick="setColor('#d4af37')">🟨</button>
@@ -164,6 +241,8 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
         <button class="ghost" onclick="setColor('#8f7ff0')">🟪</button>
         <button class="ghost" onclick="setColor('#4dd08c')">🟩</button>
         <button class="ghost" onclick="setColor('#ffc94d')">🟧</button>
+        <button class="ghost" onclick="setColor('#00d4ff')">🔵</button>
+        <button class="ghost" onclick="setColor('#ff6b35')">🟠</button>
         <button class="ghost" onclick="setBrush(3)">тонко</button>
         <button class="ghost" onclick="setBrush(8)">средне</button>
         <button class="ghost" onclick="setBrush(16)">толсто</button>
@@ -175,7 +254,7 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
 
   <section id="admin">
     <div class="card">
-      <h2>⚙️ Панель разработчика</h2>
+      <h2 class="gradient-text">⚙️ Панель разработчика</h2>
       <textarea id="msg-input" placeholder="Текст сообщения для неё…" style="width:100%;min-height:100px"></textarea>
       <br>
       <button onclick="saveMsg()">Сохранить и скопировать</button>
@@ -200,18 +279,16 @@ footer{text-align:center; color:var(--dim); padding:26px 0; font-size:.85em}
 
 <div id="reward">
   <div class="box">
-    <h3 id="reward-title">Пасхалка найдена!</h3>
+    <h3 id="reward-title" class="gradient-text">Пасхалка найдена!</h3>
     <div id="reward-body"></div>
     <button onclick="closeReward()">Забрать ✨</button>
   </div>
 </div>
 
 <script>
-// ===== НАСТРОЙКИ =====
 const SECRET_CODE="BestFriend";
 const ADMIN_CODE="Tolik1234";
 const DEV_MESSAGE="Привет, сегодня 25 декабря и я делаю этот сайт для тебя. Не спрашивай кто это ок ;)";
-// =====================
 
 const REWARDS={
  1:{img:'tref.png',    title:'♠ Пиковый король'},
@@ -239,7 +316,7 @@ function enter(isAdmin){
   if(isAdmin){ document.getElementById('admin-tab').style.display=''; showTab('admin');
     document.getElementById('cur-msg').textContent=DEV_MESSAGE||'(пусто)'; }
   else { showTab('home'); }
-  startTimer(); renderDev(); renderEggs(); wireEggs(); startSnow();
+  startTimer(); renderDev(); renderEggs(); wireEggs(); startSnow(); initPad();
 }
 function showTab(name){
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('show', s.id===name));
@@ -306,10 +383,10 @@ function saveMsg(){
 }
 
 function confetti(){
-  const cols=['#d4af37','#8f7ff0','#ff5d73','#ffc94d','#4dd08c'];
+  const cols=['#d4af37','#8f7ff0','#ff5d73','#ffc94d','#4dd08c','#00d4ff','#ff6b35'];
   for(let i=0;i<80;i++){
     const c=document.createElement('div');
-    c.style.cssText='position:fixed;top:-10px;left:'+Math.random()*100+'vw;width:9px;height:9px;z-index:99;background:'+cols[i%5]+';transition:top 3s linear,transform 3s linear;border-radius:2px';
+    c.style.cssText='position:fixed;top:-10px;left:'+Math.random()*100+'vw;width:9px;height:9px;z-index:99;background:'+cols[i%7]+';transition:top 3s linear,transform 3s linear;border-radius:2px';
     document.body.appendChild(c);
     setTimeout(()=>{ c.style.top='110vh'; c.style.transform='rotate('+Math.random()*720+'deg)'; },50);
     setTimeout(()=>c.remove(),3500);
@@ -329,15 +406,12 @@ function startSnow(){
   })();
 }
 
-document.getElementById('pass').addEventListener('keypress',e=>{ if(e.key==='Enter') checkPass(); });
-
-// холст
 let drawColor='#0b0b10', drawSize=8, drawing=false, lastX=0,lastY=0;
 function setColor(c){drawColor=c;}
 function setBrush(s){drawSize=s;}
 function clearPad(){const cv=document.getElementById('pad');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);}
 function savePad(){const a=document.createElement('a');a.download='my-art.png';a.href=document.getElementById('pad').toDataURL();a.click();}
-(function initPad(){
+function initPad(){
   const cv=document.getElementById('pad'); if(!cv) return;
   const ctx=cv.getContext('2d'); ctx.lineCap='round'; ctx.lineJoin='round';
   function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)};}
@@ -346,7 +420,9 @@ function savePad(){const a=document.createElement('a');a.download='my-art.png';a
   function up(){drawing=false;}
   cv.addEventListener('mousedown',down);cv.addEventListener('mousemove',move);addEventListener('mouseup',up);
   cv.addEventListener('touchstart',down,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',up);
-})();
+}
+
+document.getElementById('pass').addEventListener('keypress',e=>{ if(e.key==='Enter') checkPass(); });
 </script>
 </body>
 </html>
